@@ -1,6 +1,7 @@
-"use server";
+import "server-only";
 
-import type { Profile, Session } from "next-auth";
+import { getProviderToken } from "@/providerToken";
+import type { Profile } from "next-auth";
 
 export interface CalendlyEventType {
   active: boolean;
@@ -28,52 +29,33 @@ export interface CalendlyEventType {
   uri: string;
 }
 
-export async function getAllEventTypes(session: Session): Promise<{
-  eventTypes: CalendlyEventType[] | null;
-  msg?: string;
-  error?: Error;
-}> {
+async function getAllEventTypes() {
+  const token = await getProviderToken("calendly");
+  const userURI = token?.calendlyAccount?.uri;
+  if (!token || !userURI) return null;
+
+  const url = new URL("https://api.calendly.com/event_types/");
+  url.searchParams.set("user", userURI);
   try {
-    const userURI = session.calendlyAccount?.uri;
-    if (userURI) {
-      const res = await fetch(`https://api.calendly.com/event_types/?user=${userURI}`, {
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${session.access_token}`,
-        },
-      });
-
-      if (res.ok) {
-        const body = await res.json();
-        return { eventTypes: body.collection };
-      }
-
-      const bodyText = await res.text();
-      throw new Error("response NOT ok", {
-        cause: { status: res.status, statusText: res.statusText, bodyText },
-      });
-    } else {
-      throw new Error("no uuser uri found on session", {
-        cause: { session },
-      });
-    }
-  } catch (e) {
-    console.error("couldn't fetch routing forms", "\n", e);
-    return {
-      eventTypes: null,
-      msg: "couldn't fetch routing forms",
-      error: e as Error,
-    };
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${token.access_token}` },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return body.collection as CalendlyEventType[];
+  } catch {
+    return null;
   }
 }
 
-export default async function getActiveEventTypes(
-  session: Session,
-): Promise<{ [key: string]: CalendlyEventType } | { error: string }> {
-  const allEventTypes = await getAllEventTypes(session);
-  if (allEventTypes.eventTypes) {
+export default async function getActiveEventTypes(): Promise<
+  { [key: string]: CalendlyEventType } | { error: string }
+> {
+  const allEventTypes = await getAllEventTypes();
+  if (allEventTypes) {
     let activeEventTypes = {};
-    for (const event of allEventTypes.eventTypes) {
+    for (const event of allEventTypes) {
       if (event.active) {
         const name = event.name;
         activeEventTypes = { ...activeEventTypes, [name]: { ...event } };

@@ -2,14 +2,14 @@ import { Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Grid";
+
 import LogoutBtn from "@/components/auth/LogoutBtn";
 import UserAvatar from "@/components/auth/UserAvatar";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { auth } from "@/auth";
+import { getProviderToken } from "@/providerToken";
 
 import EventTypes from "@/components/calendly/EventTypes";
 
@@ -17,11 +17,10 @@ import getActiveEventTypes from "@/actions/calendly/eventTypes";
 import { CalendlyEventType } from "../../actions/calendly/eventTypes";
 
 export default async function LoggedInPage() {
-  const session = await auth();
+  const session = await getProviderToken("calendly");
 
   if (session) {
-    const eventTypes = await getActiveEventTypes(session);
-    const calendlyAcctInfo = session.calendlyAccount;
+    const eventTypes = await getActiveEventTypes();
 
     return (
       <Container maxWidth={false}>
@@ -104,33 +103,11 @@ export default async function LoggedInPage() {
           >
             {eventTypes.error ? (
               <Typography variant="body1">
-                No event types found. If you know you have some, try logging out
-                then back in.
+                No event types found. If you know you have some, try logging out then back in.
               </Typography>
             ) : (
-              <EventTypes
-                events={eventTypes as { [key: string]: CalendlyEventType }}
-              />
+              <EventTypes events={eventTypes as { [key: string]: CalendlyEventType }} />
             )}
-          </Grid>
-          <Grid
-            id="session"
-            size={{ xs: 12 }}
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              overflow: "auto",
-            }}
-          >
-            <Box sx={{ maxHeight: "30vh" }}>
-              <Typography
-                color="white"
-                sx={{ whiteSpace: "pre-wrap", fontWeight: 100, fontSize: ".7rem", lineHeight: 1.2 }}
-              >
-                {JSON.stringify(calendlyAcctInfo, null, 4)}
-              </Typography>
-            </Box>
           </Grid>
         </Grid>
       </Container>
