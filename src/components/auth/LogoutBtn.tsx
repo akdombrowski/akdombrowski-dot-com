@@ -13,8 +13,7 @@ export default function LogoutBtn({ }: { provider?: string; }) {
       onClick={() => signOut()}
     >
       <Typography
-        textTransform="capitalize"
-        sx={{ my: "auto" }}
+        sx={{ textTransform: "capitalize", my: "auto" }}
       >
         Logout
       </Typography>

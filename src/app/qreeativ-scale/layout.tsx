@@ -37,34 +37,32 @@ export default function Layout(props: { children: ReactNode }) {
           size={{ xs: 12 }}
           container
           spacing={0}
-          mb={3}
-          justifyContent="space-around"
-          alignItems="stretch"
           sx={{
+            mb: 3,
+            justifyContent: "space-around",
+            alignItems: "stretch",
             backgroundImage: `radial-gradient(circle at center,  rgba(35, 181, 211,0.2) 0, rgba(35, 181, 211,0.05) 45%, rgba(201, 242, 153,0.01) 55%,  rgba(255,255,255,0.0) 70%)`,
           }}
         >
           <Grid
             size={{ xs: 6 }}
-            pt={3}
-            pb={2}
+            sx={{ pt: 3, pb: 2 }}
             container
           >
-            <Grid pr={1}>
+            <Grid sx={{ pr: 1 }}>
               <Typography
                 variant={pathnameArr.length > 1 ? "h2" : "h1"}
-                letterSpacing="2vw"
                 align="left"
-                textTransform="uppercase"
+                sx={{ letterSpacing: "2vw", textTransform: "uppercase" }}
               >
                 {`${pathnameArr.at(0)}`}
               </Typography>
             </Grid>
-            <Grid pl={1}>
+            <Grid sx={{ pl: 1 }}>
               <Typography
                 variant={pathnameArr.length > 1 ? "h1" : "h2"}
                 align="right"
-                textTransform="uppercase"
+                sx={{ textTransform: "uppercase" }}
               >
                 {pathnameArr.length > 1 ? `${pathnameArr.at(-1)}` : ""}
               </Typography>
@@ -74,39 +72,38 @@ export default function Layout(props: { children: ReactNode }) {
             size={{ xs: 6 }}
             container
             spacing={1}
-            justifyContent="center"
-            alignItems="center"
             sx={{
+              justifyContent: "center",
+              alignItems: "center",
               backgroundImage: ` linear-gradient(to left, rgba(255, 75, 200, 0.01) 0, rgba(255, 75, 250, 0.08) 20%, rgba(255, 105, 250, 0.14) 50%, rgba(255, 25, 225, 0.08) 80%,  rgba(35, 181, 211, 0.0) 100%)`,
             }}
           >
             <Box
-              p={3}
               sx={{
+                p: 3,
                 backgroundImage: `radial-gradient(circle at center, rgba(255, 75, 200, 0.01) 0,  rgba(0, 0, 0, 0.02) 100%)`,
               }}
             >
               <Grid
                 size={{ xs: 12 }}
-                p={0}
-                pb={1}
+                sx={{ p: 0, pb: 1 }}
               >
                 <Typography
                   variant="h3"
                   align="right"
-                  letterSpacing=".55vw"
+                  sx={{ letterSpacing: ".55vw" }}
                 >
                   Creativity
                 </Typography>
               </Grid>
               <Grid
                 size={{ xs: 12 }}
-                p={0}
+                sx={{ p: 0 }}
               >
                 <Typography
                   variant="h3"
                   align="right"
-                  letterSpacing=".55vw"
+                  sx={{ letterSpacing: ".55vw" }}
                 >
                   Scale
                 </Typography>
@@ -119,8 +116,7 @@ export default function Layout(props: { children: ReactNode }) {
           size={{ xs: 12 }}
           container
           spacing={0}
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
         >
           {props.children}
         </Grid>

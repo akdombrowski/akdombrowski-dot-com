@@ -17,33 +17,29 @@ export default function EventTypes({
       <Grid
         container
         spacing={3}
-        justifyContent="center"
-        alignItems="center"
+        sx={{ justifyContent: "center", alignItems: "center" }}
       >
         <Grid
           size={{xs: 12}}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
+          sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
         >
           <Typography sx={{ my: "auto" }}>Your Active Event Types</Typography>
         </Grid>
         {events && (
           <Grid
             size={{xs: 12}}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            overflow="auto"
-            width="100%"
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              overflow: "auto",
+              width: "100%",
+            }}
           >
-            <Box maxHeight="30vh">
+            <Box sx={{ maxHeight: "30vh" }}>
               <Typography
-                whiteSpace="pre-wrap"
-                fontWeight={100}
                 color="white"
-                fontSize=".7rem"
-                lineHeight={1.2}
+                sx={{ whiteSpace: "pre-wrap", fontWeight: 100, fontSize: ".7rem", lineHeight: 1.2 }}
               >
                 {JSON.stringify(events, null, 4)}
               </Typography>

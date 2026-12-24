@@ -21,27 +21,27 @@ export default function VideoContainer({
     <Grid
       size={size}
       key={"video-" + video.title}
-      flexGrow={0}
-      p={0}
-      display="flex"
-      justifyContent={justifyContent ?? "center"}
-      alignItems="stretch"
       sx={{
+        flexGrow: 0,
+        p: 0,
+        display: "flex",
+        justifyContent: justifyContent ?? "center",
+        alignItems: "stretch",
         aspectRatio: 16 / 9,
       }}
     >
       <Box
-        maxWidth="100%"
-        height="100%"
-        display="flex"
-        justifyContent="center"
-        sx={{ aspectRatio: 16 / 9 }}
+        sx={{
+          maxWidth: "100%",
+          height: "100%",
+          display: "flex",
+          justifyContent: "center",
+          aspectRatio: 16 / 9,
+        }}
       >
         <Box
           id={`${idPrefix}-videoIFrameBox`}
-          maxWidth="100%"
-          height="100%"
-          sx={{ aspectRatio: 16 / 9 }}
+          sx={{ maxWidth: "100%", height: "100%", aspectRatio: 16 / 9 }}
         >
           <iframe
             id={

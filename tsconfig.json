@@ -22,7 +22,6 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
@@ -30,19 +29,19 @@
     ],
     "paths": {
       "@/*": [
-        "src/*"
+        "./src/*"
       ],
       "@/blogs/*": [
-        "tmp/blogs/blogs/*"
+        "./tmp/blogs/blogs/*"
       ],
       "@/social/*": [
-        "src/components/social/*"
+        "./src/components/social/*"
       ],
       "@/actions/*": [
-        "src/actions/*"
+        "./src/actions/*"
       ],
       "@/pages/*": [
-        "src/app/(content)/*"
+        "./src/app/(content)/*"
       ]
     }
   },

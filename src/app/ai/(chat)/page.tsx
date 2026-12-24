@@ -13,28 +13,23 @@ export default function AIPage() {
     <Container maxWidth={false}>
       <Grid
         container
-        justifyContent="center"
-        alignItems="center"
-        gap={5}
+        sx={{ justifyContent: "center", alignItems: "center", gap: 5 }}
       >
         <Grid
           id="videosLayout-videosComponentGrid1"
           container
           size={{ xs: 3 }}
-          justifyContent="left"
-          alignItems="stretch"
+          sx={{ justifyContent: "left", alignItems: "stretch" }}
         >
           <Grid
             size={12}
-            justifyContent="left"
-            alignItems="stretch"
+            sx={{ justifyContent: "left", alignItems: "stretch" }}
           >
             <i className="fa-sharp fa-solid fa-user"></i>
           </Grid>
           <Grid
             size={12}
-            justifyContent="left"
-            alignItems="stretch"
+            sx={{ justifyContent: "left", alignItems: "stretch" }}
           >
             <Typography align="left">Buttoned-Up</Typography>
           </Grid>
@@ -43,8 +38,7 @@ export default function AIPage() {
           id="videosLayout-videosComponentGrid2"
           container
           size={{ xs: 3 }}
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
         >
           <Typography>Comfort Zone</Typography>
         </Grid>
@@ -52,13 +46,11 @@ export default function AIPage() {
           id="videosLayout-videosComponentGrid2"
           container
           size={{ xs: 3 }}
-          justifyContent="right"
-          alignItems="stretch"
+          sx={{ justifyContent: "right", alignItems: "stretch" }}
         >
           <Grid
             size={12}
-            justifyContent="right"
-            alignItems="stretch"
+            sx={{ justifyContent: "right", alignItems: "stretch" }}
           >
             <TheaterComedyIcon
               fontSize="large"
@@ -67,8 +59,7 @@ export default function AIPage() {
           </Grid>
           <Grid
             size={12}
-            justifyContent="right"
-            alignItems="stretch"
+            sx={{ justifyContent: "right", alignItems: "stretch" }}
           >
             <Typography align="right">Wild</Typography>
           </Grid>

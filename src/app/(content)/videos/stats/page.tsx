@@ -1,7 +1,7 @@
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import AuthorizeBtn from "../../../../components/auth/AuthorizeBtn";
-import StatsBtn from "../../../../components/videos/StatsBtn";
+import AuthorizeBtn from "@/components/auth/AuthorizeBtn";
+import StatsBtn from "@/components/videos/StatsBtn";
 
 export default function StatsPage() {
   return (

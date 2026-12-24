@@ -43,8 +43,7 @@ export default function AuthorizeBtn() {
           onClick={() => signIn()}
         >
           <Typography
-            textTransform="capitalize"
-            sx={{ my: "auto" }}
+            sx={{ textTransform: "capitalize", my: "auto" }}
             variant="h2"
           >
             Authorize

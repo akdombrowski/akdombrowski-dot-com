@@ -17,7 +17,7 @@ import theme from "@/styles";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 // nextjs optimization
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter"
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import AppAppBar from "@/components/appbar/AppAppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -28,9 +28,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
-  title: "Anthony Dombrowski's Portfolio",
+  title: "Anthony Dombrowski — Developer Experience & Identity",
   description:
-    "Professional Resume Portfolio and Content Library for Anthony Dombrowski. Product Manager and Developer Advocate. ",
+    "Explore Anthony Dombrowski’s work in product management, engineering, developer advocacy, and developer relations, plus his videos on OAuth and OpenID Connect.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

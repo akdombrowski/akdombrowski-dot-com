@@ -83,7 +83,7 @@ export default function Pricing() {
           customization.
         </Typography>
       </Box>
-      <Grid container spacing={3} alignItems="center" justifyContent="center">
+      <Grid container spacing={3} sx={{ alignItems: "center", justifyContent: "center" }}>
         {tiers.map((tier) => (
           <Grid
             key={tier.title}

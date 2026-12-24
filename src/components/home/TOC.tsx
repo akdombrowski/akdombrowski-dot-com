@@ -27,23 +27,19 @@ export default function TOC() {
       id="toc-grid"
       container
       size={12}
-      justifyContent="center"
-      alignItems="stretch"
+      sx={{ justifyContent: "center", alignItems: "stretch" }}
       // rowSpacing={{ xs: 1, sm: 2, md: 3 }}
     >
       <Grid
         id="toc-videosRow"
         container
         size={12}
-        justifyContent="space-between"
-        alignItems="stretch"
+        sx={{ justifyContent: "space-between", alignItems: "stretch" }}
       >
         <Grid
           id="toc-videosBtnGridWrapper"
           size={1}
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
+          sx={{ display: "flex", justifyContent: "left", alignItems: "stretch" }}
         >
           <MyBtn href="/videos">
             <Typography
@@ -59,19 +55,18 @@ export default function TOC() {
           id="toc-videoClipsWrapper"
           size={9}
           container
-          justifyContent="end"
-          alignItems="stretch"
-          pl={6}
-          gap={0}
+          sx={{ justifyContent: "end", alignItems: "stretch", pl: 6, gap: 0 }}
         >
 
           <Grid
             id="toc-videoWrapper-katpchame"
             size={5}
-            display="flex"
-            justifyContent="end"
-            alignItems="stretch"
-            minWidth={{ xs: 320, sm: 400 }}
+            sx={{
+              display: "flex",
+              justifyContent: "end",
+              alignItems: "stretch",
+              minWidth: { xs: 320, sm: 400 },
+            }}
           >
             <VideoContainer
               video={kaptchameShort}
@@ -85,10 +80,7 @@ export default function TOC() {
       <Grid
         id="toc-dividerWrapper"
         size={12}
-        py={2}
-        display="flex"
-        justifyContent="center"
-        alignItems="stretch"
+        sx={{ py: 2, display: "flex", justifyContent: "center", alignItems: "stretch" }}
       >
         <Divider
           variant="fullWidth"
@@ -100,26 +92,23 @@ export default function TOC() {
         id="toc-blogsRow"
         container
         size={12}
-        justifyContent="between"
-        alignItems="stretch"
+        sx={{ justifyContent: "between", alignItems: "stretch" }}
       >
         <Grid
           id="toc-blogsBtnGridWrapper"
           size={{ xs: 2 }}
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
-          pr={{ xs: 0, sm: 1, md: 2, lg: 8 }}
+          sx={{
+            display: "flex",
+            justifyContent: "left",
+            alignItems: "stretch",
+            pr: { xs: 0, sm: 1, md: 2, lg: 8 },
+          }}
         >
           <Stack
-            width="100%"
-            height="100%"
-            justifyContent="center"
-            alignItems="stretch"
+            sx={{ width: "100%", height: "100%", justifyContent: "center", alignItems: "stretch" }}
           >
             <Box
-              pt="auto"
-              minHeight="10%"
+              sx={{ pt: "auto", minHeight: "10%" }}
             ></Box>
             <MyBtn href="/blogs">
               <Typography
@@ -130,9 +119,7 @@ export default function TOC() {
               </Typography>
             </MyBtn>
             <Box
-              display="flex"
-              justifyContent="end"
-              alignItems="start"
+              sx={{ display: "flex", justifyContent: "end", alignItems: "start" }}
             >
               <Typography
                 variant="subtitle1"
@@ -148,11 +135,7 @@ export default function TOC() {
         <Grid
           id="toc-blogsComingSoon"
           size={{ xs: 10 }}
-          flexGrow={1}
-          display="flex"
-          justifyContent="end"
-          alignItems="center"
-          pl={6}
+          sx={{ flexGrow: 1, display: "flex", justifyContent: "end", alignItems: "center", pl: 6 }}
         >
           <Box>
             <Typography>blogs coming soon...</Typography>
@@ -163,9 +146,7 @@ export default function TOC() {
       <Grid
         id="toc-blogsDividerWrapper"
         size={{ xs: 12 }}
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
       >
         <Divider
           variant="fullWidth"

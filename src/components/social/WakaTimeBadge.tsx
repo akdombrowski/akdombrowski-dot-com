@@ -18,10 +18,7 @@ export default function WakaTimeBadge() {
 
   return (
     <Box
-      p={0}
-      display="flex"
-      justifyContent="center"
-      position="relative"
+      sx={{ p: 0, display: "flex", justifyContent: "center", position: "relative" }}
       onClick={handleClick}
     >
       <Image src={url} alt="WakaTime badge" width={200} height={24} />

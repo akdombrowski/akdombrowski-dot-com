@@ -9,11 +9,8 @@ import Box from "@mui/material/Box";
 export default function StackOverflowBadge() {
   return (
     <Box
-      p={0}
-      display="flex"
-      justifyContent="center"
       component={Link}
-      position="relative"
+      sx={{ p: 0, display: "flex", justifyContent: "center", position: "relative" }}
       target="_blank"
       href="https://stackoverflow.com/users/5527213/akdombrowski"
     >

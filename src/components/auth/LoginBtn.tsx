@@ -13,8 +13,7 @@ export default function LoginBtn({ provider }: { provider: string }) {
       onClick={() => signIn(provider)}
     >
       <Typography
-        textTransform="capitalize"
-        sx={{ my: "auto" }}
+        sx={{ textTransform: "capitalize", my: "auto" }}
       >
         Login with {provider}
       </Typography>

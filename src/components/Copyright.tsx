@@ -12,8 +12,7 @@ export default function Copyright() {
         variant="body1"
         color="text.secondary"
         align="left"
-        fontStyle="normal"
-        fontSize=".75rem"
+        sx={{ fontStyle: "normal", fontSize: ".75rem" }}
       >
         {"Copyright © "}
         Anthony Dombrowski

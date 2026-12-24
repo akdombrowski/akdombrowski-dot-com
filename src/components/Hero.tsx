@@ -70,27 +70,30 @@ export default function Hero(props: HeroProps) {
         container
         columns={12}
         rowSpacing={1}
-        width="100%"
-        flexWrap="nowrap"
-        justifyContent="center"
-        alignItems="stretch"
         sx={{
+          width: "100%",
+          flexWrap: "nowrap",
+          justifyContent: "center",
+          alignItems: "stretch",
+          zIndex: 100,
+
           background: `radial-gradient(ellipse farthest-corner at center, ${alpha(
             "#000",
             1,
           )} 0,${alpha("#000", 0.1)} 15%, ${alpha("#000", 0.05)} 90%, ${alpha("#fff", 0.02)} 100%)`,
         }}
-        zIndex={100}
       >
         <Grid
           id="heroTitleGridItemLeft"
-          flexBasis="min-content"
-          flexGrow={10}
-          py={1}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          overflow="hidden"
+          sx={{
+            flexBasis: "min-content",
+            flexGrow: 10,
+            py: 1,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            overflow: "hidden",
+          }}
         >
           <Button
             fullWidth
@@ -107,11 +110,11 @@ export default function Hero(props: HeroProps) {
               variant={props.variant}
               color="titleColor.light"
               align="center"
-              fontSize={props.fontSize}
-              zIndex={100}
-              px={1}
-              height="100%"
               sx={{
+                fontSize: props.fontSize,
+                zIndex: 100,
+                px: 1,
+                height: "100%",
                 textDecorationStyle: "solid",
                 textDecorationColor: alpha(theme.palette.titleColor.light, 1),
                 textDecorationLine: "underline",
@@ -124,10 +127,8 @@ export default function Hero(props: HeroProps) {
 
         <Grid
           id="heroTitleGridItemRight"
-          flexBasis="min-content"
           size={{ xs: 1 }}
-          justifyContent="left"
-          alignItems="center"
+          sx={{ flexBasis: "min-content", justifyContent: "left", alignItems: "center" }}
           container
           // overflow="hidden"
         >
@@ -164,18 +165,14 @@ export default function Hero(props: HeroProps) {
           <Grid
             id="landing-stackOverflowBadgeGridWrapper"
             size={12}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <StackOverflowBadge />
           </Grid>
           <Grid
             id="landing-wakatimeBadgeGridWrapper"
             size={12}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <WakaTimeBadge />
           </Grid>

@@ -29,32 +29,23 @@ export default async function LoggedInPage() {
           id="calendly-GridContainer"
           container
           spacing={6}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          paddingX={0}
+          sx={{ display: "flex", justifyContent: "center", alignItems: "center", paddingX: 0 }}
         >
           <Grid
             size={{ xs: "auto" }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <UserAvatar src={session.calendlyAccount?.avatar_url} />
           </Grid>
           <Grid
             size={{ xs: session ? "auto" : 12 }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <Typography>Hi, {session.calendlyAccount?.name}</Typography>
           </Grid>
           <Grid
             size={{ xs: "auto" }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <LogoutBtn provider="Calendly"></LogoutBtn>
           </Grid>
@@ -64,22 +55,16 @@ export default async function LoggedInPage() {
               size={{ xs: 12 }}
               container
               spacing={1}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Grid
                 size={{ xs: 12 }}
-                display="flex"
-                justifyContent="center"
-                alignItems="center"
+                sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
               >
                 <Typography
                   variant="body1"
-                  lineHeight={1.15}
-                  overflow="hidden"
                   component="pre"
-                  fontSize="1.5rem"
+                  sx={{ lineHeight: 1.15, overflow: "hidden", fontSize: "1.5rem" }}
                   color="primary.light"
                 >
                   Schedule some time with me via my Calendly Link:
@@ -87,9 +72,7 @@ export default async function LoggedInPage() {
               </Grid>
               <Grid
                 size={{ xs: 12 }}
-                display="flex"
-                justifyContent="center"
-                alignItems="center"
+                sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
               >
                 <Button
                   variant="text"
@@ -98,13 +81,15 @@ export default async function LoggedInPage() {
                 >
                   <Typography
                     variant="body1"
-                    lineHeight={1.15}
-                    overflow="hidden"
                     component="pre"
-                    fontSize="1.1rem"
                     color="secondary.light"
-                    textTransform="lowercase"
-                    sx={{ textDecoration: "solid underline cyan 1px" }}
+                    sx={{
+                      lineHeight: 1.15,
+                      overflow: "hidden",
+                      fontSize: "1.1rem",
+                      textTransform: "lowercase",
+                      textDecoration: "solid underline cyan 1px",
+                    }}
                   >
                     {session.calendlyAccount.scheduling_url}
                   </Typography>
@@ -115,9 +100,7 @@ export default async function LoggedInPage() {
           <Grid
             id="eventTypes"
             size={{ xs: 12 }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             {eventTypes.error ? (
               <Typography variant="body1">
@@ -133,18 +116,17 @@ export default async function LoggedInPage() {
           <Grid
             id="session"
             size={{ xs: 12 }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            overflow="auto"
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              overflow: "auto",
+            }}
           >
-            <Box maxHeight="30vh">
+            <Box sx={{ maxHeight: "30vh" }}>
               <Typography
-                whiteSpace="pre-wrap"
-                fontWeight={100}
                 color="white"
-                fontSize=".7rem"
-                lineHeight={1.2}
+                sx={{ whiteSpace: "pre-wrap", fontWeight: 100, fontSize: ".7rem", lineHeight: 1.2 }}
               >
                 {JSON.stringify(calendlyAcctInfo, null, 4)}
               </Typography>

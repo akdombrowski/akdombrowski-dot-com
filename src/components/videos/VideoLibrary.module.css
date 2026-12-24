@@ -1,0 +1,151 @@
+.library button,
+.library input {
+  scroll-margin-top: 72px;
+}
+.library,
+.player {
+  background: #10161f;
+  color: #e6eaf0;
+  font:
+    400 1rem/1.45 Arial,
+    sans-serif;
+  padding: 20px;
+}
+.library {
+  margin-inline: -24px;
+  padding: clamp(40px, 5vw, 90px) 6vw;
+  min-height: 100vh;
+}
+.library header,
+.row,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.library h1 {
+  font-size: clamp(42px, 7vw, 110px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 0;
+}
+.library em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #8accc6;
+}
+.library input::placeholder {
+  color: #abb9ca;
+}
+.library input {
+  color-scheme: dark;
+  background: transparent;
+  border: 1px solid #65798c;
+  color: inherit;
+  padding: 14px 18px;
+  border-radius: 30px;
+  width: min(100%, 340px);
+  font: inherit;
+}
+.filters {
+  justify-content: start;
+  gap: 8px;
+  margin: 36px 0 18px;
+  border-bottom: 1px solid #405062;
+  padding-bottom: 22px;
+}
+.library button,
+.player button {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font: bold 14px Arial;
+  border: 1px solid #65798c;
+  border-radius: 30px;
+  padding: 11px 17px;
+}
+.filters button[aria-pressed="true"] {
+  background: #8accc6;
+  color: #10161f;
+}
+.library button:hover,
+.player button:hover {
+  border-color: #e6eaf0;
+}
+.row {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.row strong {
+  flex: 1;
+}
+.library a,
+.player a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 38px 24px;
+}
+.grid button {
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  padding: 0;
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  align-self: start;
+  max-width: 560px;
+}
+.poster,
+.player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #19232f;
+  border: 0;
+  margin-bottom: 16px;
+  position: relative;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster b {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #8accc6;
+  color: #10161f;
+  font-size: 16px;
+}
+.grid button:hover b {
+  background: white;
+}
+.grid small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8accc6;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+@media (max-width: 599px) {
+  .library {
+    margin-inline: -16px;
+  }
+  .player {
+    padding: 12px;
+  }
+}

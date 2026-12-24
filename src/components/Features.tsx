@@ -72,8 +72,7 @@ export default function Features() {
           </div>
           <Grid
             container
-            gap={1}
-            sx={{ display: { xs: "auto", sm: "none" } }}
+            sx={{ gap: 1, display: { xs: "auto", sm: "none" } }}
           >
             {items.map(({ title }, index) => (
               <Chip
@@ -113,7 +112,7 @@ export default function Features() {
               <Typography
                 color="text.primary"
                 variant="body2"
-                fontWeight="bold"
+                sx={{ fontWeight: "bold" }}
               >
                 {selectedFeature.title}
               </Typography>
@@ -127,8 +126,8 @@ export default function Features() {
               <Link
                 color="primary"
                 variant="body2"
-                fontWeight="bold"
                 sx={{
+                  fontWeight: "bold",
                   display: "inline-flex",
                   alignItems: "center",
                   "& > svg": { transition: "0.2s" },
@@ -145,11 +144,14 @@ export default function Features() {
           </Box>
           <Stack
             direction="column"
-            justifyContent="center"
-            alignItems="flex-start"
             spacing={2}
             useFlexGap
-            sx={{ width: "100%", display: { xs: "none", sm: "flex" } }}
+            sx={{
+              justifyContent: "center",
+              alignItems: "flex-start",
+              width: "100%",
+              display: { xs: "none", sm: "flex" },
+            }}
           >
             {items.map(({ icon, title, description }, index) => (
               <Card
@@ -192,7 +194,7 @@ export default function Features() {
                     <Typography
                       color="text.primary"
                       variant="body2"
-                      fontWeight="bold"
+                      sx={{ fontWeight: "bold" }}
                     >
                       {title}
                     </Typography>
@@ -206,8 +208,8 @@ export default function Features() {
                     <Link
                       color="primary"
                       variant="body2"
-                      fontWeight="bold"
                       sx={{
+                        fontWeight: "bold",
                         display: "inline-flex",
                         alignItems: "center",
                         "& > svg": { transition: "0.2s" },

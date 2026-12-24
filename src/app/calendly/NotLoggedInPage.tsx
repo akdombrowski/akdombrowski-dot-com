@@ -10,30 +10,21 @@ export default async function NotLoggedInPage() {
         id="calendly-GridContainer"
         container
         spacing={6}
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        px={0}
-        pt={3}
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center", px: 0, pt: 3 }}
       >
         <Grid
           size={{ xs: 12 }}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
+          sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
         >
           <Typography
             component="span"
             variant="h3"
-            display="inline"
-            fontWeight={300}
+            sx={{ display: "inline", fontWeight: 300 }}
           >
             Login to see your
             <Typography
-              display="inline"
               variant="h2"
-              fontWeight={900}
-              px={2}
+              sx={{ display: "inline", fontWeight: 900, px: 2 }}
             >
               Calendly
             </Typography>
@@ -42,9 +33,7 @@ export default async function NotLoggedInPage() {
         </Grid>
         <Grid
           size={{ xs: 12 }}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
+          sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
         >
           <LoginBtn provider="Calendly" />
         </Grid>

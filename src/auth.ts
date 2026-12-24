@@ -1,7 +1,10 @@
-import type { Account } from "next-auth";
-import type { ProviderType } from "next-auth/providers";
+import Google from "next-auth/providers/google";
 import NextAuth from "next-auth";
 import { JWT } from "next-auth/jwt";
+import refreshAccessToken from "@/actions/refreshAccessToken";
+
+import type { Account } from "next-auth";
+import type { ProviderType } from "next-auth/providers";
 
 interface CalendlyProfileResource {
   avatar_url?: string;
@@ -48,7 +51,9 @@ declare module "next-auth" {
   /**
    * Returned by `useSession`, `auth`, contains information about the active session.
    */
-  interface Session extends JWT, Profile {}
+  interface Session extends JWT, Profile {
+    accessToken?: string;
+  }
 
   interface Profile {
     calendlyAccount?: CalendlyProfileResource;
@@ -90,7 +95,15 @@ export const AuthConfig = NextAuth({
       authorization: {
         url: "https://accounts.google.com/o/oauth2/auth",
         params: {
-          scope: "https://www.googleapis.com/auth/youtube",
+          scope: [
+            "openid",
+            "email",
+            "profile",
+            "https://www.googleapis.com/auth/youtube",
+            "https://www.googleapis.com/auth/youtube.readonly",
+          ].join(" "),
+          access_type: "offline",
+          prompt: "consent",
         },
       },
       token: "https://oauth2.googleapis.com/token",
@@ -110,6 +123,9 @@ export const AuthConfig = NextAuth({
 
       if (account) {
         jot = { ...jot, ...account };
+        token.access_token = account.access_token;
+        token.refresh_token = account.refresh_token;
+        token.expires_at = account.expires_at;
       }
 
       if (profile) {
@@ -122,6 +138,8 @@ export const AuthConfig = NextAuth({
       return jot;
     },
     async session({ session, token }) {
+      session.access_token = token.access_token as string;
+
       return { ...session, ...token };
     },
   },
