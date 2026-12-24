@@ -14,7 +14,6 @@ import { getProviderToken } from "@/providerToken";
 import EventTypes from "@/components/calendly/EventTypes";
 
 import getActiveEventTypes from "@/actions/calendly/eventTypes";
-import { CalendlyEventType } from "../../actions/calendly/eventTypes";
 
 export default async function LoggedInPage() {
   const session = await getProviderToken("calendly");
@@ -101,12 +100,12 @@ export default async function LoggedInPage() {
             size={{ xs: 12 }}
             sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
-            {eventTypes.error ? (
+            {!eventTypes?.length ? (
               <Typography variant="body1">
                 No event types found. If you know you have some, try logging out then back in.
               </Typography>
             ) : (
-              <EventTypes events={eventTypes as { [key: string]: CalendlyEventType }} />
+              <EventTypes events={eventTypes} />
             )}
           </Grid>
         </Grid>

@@ -26,6 +26,15 @@ test("the public session excludes OAuth credentials even for legacy cookies", as
     if (await fetch(url).catch(() => null)) break;
     await delay(100);
   }
+  const project = await fetch(origin + "/projects/kaptcha-me");
+  assert.equal(project.status, 200);
+  assert.equal(project.headers.get("x-frame-options"), "DENY");
+  assert.equal(project.headers.get("x-content-type-options"), "nosniff");
+  assert.match(project.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+  const demo = await fetch(origin + "/kaptcha-demo/index.html");
+  assert.equal(demo.status, 200);
+  assert.equal(demo.headers.get("x-frame-options"), "SAMEORIGIN");
+  assert.match(demo.headers.get("content-security-policy"), /frame-ancestors 'self'/);
   const salt = "authjs.session-token";
   for (const provider of ["google", "calendly"]) {
     const token = {

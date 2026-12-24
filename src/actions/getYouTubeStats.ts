@@ -91,12 +91,9 @@ export default async function getYouTubeStats(): Promise<YouTubeVideoStatsRespon
 
     const axGet = ax(config);
     const response = await axGet.request(config);
-    const data = response.data;
-    console.log(data);
-
-    return data;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Couldn't get YouTube Stats", { cause: error });
+    return response.data;
+  } catch {
+    // Axios errors can include the API key in request parameters.
+    throw new Error("Couldn't get YouTube Stats");
   }
 }

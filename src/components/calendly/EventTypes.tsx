@@ -1,52 +1,16 @@
-"use client";
-
-import { Typography } from "@mui/material";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Box";
-
-
 import type { CalendlyEventType } from "@/actions/calendly/eventTypes";
-export default function EventTypes({
-  events,
-}: {
-  events: { [key: string]: CalendlyEventType };
-}) {
+
+export default function EventTypes({ events }: { events: CalendlyEventType[] }) {
   return (
-    <Container maxWidth={false}>
-      <Grid
-        container
-        spacing={3}
-        sx={{ justifyContent: "center", alignItems: "center" }}
-      >
-        <Grid
-          size={{xs: 12}}
-          sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
-        >
-          <Typography sx={{ my: "auto" }}>Your Active Event Types</Typography>
-        </Grid>
-        {events && (
-          <Grid
-            size={{xs: 12}}
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              overflow: "auto",
-              width: "100%",
-            }}
-          >
-            <Box sx={{ maxHeight: "30vh" }}>
-              <Typography
-                color="white"
-                sx={{ whiteSpace: "pre-wrap", fontWeight: 100, fontSize: ".7rem", lineHeight: 1.2 }}
-              >
-                {JSON.stringify(events, null, 4)}
-              </Typography>
-            </Box>
-          </Grid>
-        )}
-      </Grid>
-    </Container>
+    <section>
+      <h2>Your public event types</h2>
+      <ul>
+        {events.map(({ name, duration }, index) => (
+          <li key={index}>
+            {name} · {duration} minutes
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
