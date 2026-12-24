@@ -6,7 +6,7 @@ export default function BlogImg({
   src,
   containerWidth,
   isCentered,
-  containerStyles,
+  containerStyles = [],
   ...props
 }: {
   src: string;
@@ -16,10 +16,10 @@ export default function BlogImg({
 }) {
   return (
     <Box
-      width={containerWidth ?? "80%"}
-      position="relative"
-      mx={isCentered ? "auto" : ""}
-      sx={containerStyles}
+      sx={[
+        { width: containerWidth ?? "80%", position: "relative", mx: isCentered ? "auto" : "" },
+        ...(Array.isArray(containerStyles) ? containerStyles : [containerStyles]),
+      ]}
     >
       <Image
         src={src}

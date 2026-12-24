@@ -35,56 +35,42 @@ export default function GlobalErrorPage({
           <Grid
             container
             spacing={3}
-            justifyContent="center"
-            alignItems="center"
-            pt={2}
+            sx={{ justifyContent: "center", alignItems: "center", pt: 2 }}
           >
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Typography variant="h4">Hey!</Typography>
             </Grid>
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Typography variant="h4">What&apos;s that over there 👉?!?!?!</Typography>
             </Grid>
 
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Typography variant="h4">Oh, you just missed it!</Typography>
             </Grid>
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Typography variant="h4">Wait!</Typography>
             </Grid>
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Typography variant="h4">Now, it&apos;s over there 👈 !!</Typography>
             </Grid>
             <Grid
               size={{ xs: 12 }}
-              display="flex"
-              justifyContent="center"
-              alignItems="center"
+              sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
             >
               <Button
                 variant="outlined"

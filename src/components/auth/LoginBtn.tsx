@@ -9,11 +9,11 @@ export default function LoginBtn({ provider }: { provider: string }) {
     <Button
       variant="contained"
       sx={{ p: 2 }}
+      size="small"
       onClick={() => signIn(provider)}
     >
       <Typography
-        textTransform="capitalize"
-        sx={{ my: "auto" }}
+        sx={{ textTransform: "capitalize", my: "auto" }}
       >
         Login with {provider}
       </Typography>

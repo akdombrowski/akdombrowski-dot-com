@@ -13,17 +13,16 @@ export default function PageSections() {
       id="logoAndPageSections-gridContainer"
       container
       columns={3}
-      width="100%"
-      flexWrap="nowrap"
-      overflow="hidden"
-      justifyContent="start"
-      alignItems="stretch"
+      sx={{
+        width: "100%",
+        flexWrap: "nowrap",
+        overflow: "hidden",
+        justifyContent: "start",
+        alignItems: "stretch",
+      }}
     >
       <Grid
-        display="flex"
-        flexShrink={1}
-        justifyContent="start"
-        alignItems="stretch"
+        sx={{ display: "flex", flexShrink: 1, justifyContent: "start", alignItems: "stretch" }}
         component={Link}
         href="/"
       >
@@ -40,10 +39,7 @@ export default function PageSections() {
         </MenuItem>
       </Grid>
       <Grid
-        display="flex"
-        flexShrink={1}
-        justifyContent="start"
-        alignItems="stretch"
+        sx={{ display: "flex", flexShrink: 1, justifyContent: "start", alignItems: "stretch" }}
         component={Link}
         href="/videos"
       >

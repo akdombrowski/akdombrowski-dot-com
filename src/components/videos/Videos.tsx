@@ -69,9 +69,9 @@ export default function Videos() {
 
   return (
     <Box
-      width="100%"
-      height="100%"
       sx={{
+        width: "100%",
+        height: "100%",
         backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.2) 20%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.2)), linear-gradient(to bottom, rgba(0,0,0,0.2) 20%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.2))`,
       }}
     >
@@ -80,24 +80,22 @@ export default function Videos() {
           id="videosContainer"
           container
           columns={{ xs: 6, md: 12 }}
-          alignContent="space-around"
-          alignItems="stretch"
-          justifyContent="center"
+          sx={{ alignContent: "space-around", alignItems: "stretch", justifyContent: "center" }}
         >
           <Grid
             size={{ xs: 12 }}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
             sx={{
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
               backgroundColor: alpha(theme.palette.background.default, 0.25),
             }}
           >
             <Typography
               variant="h4"
-              textAlign="left"
-              p={1}
               sx={{
+                textAlign: "left",
+                p: 1,
                 backgroundColor: alpha("#fff", 0.09),
                 borderRadius: 2,
                 borderWidth: 1,
@@ -111,19 +109,19 @@ export default function Videos() {
           {createVideoContainers(standardsVideos)}
           <Grid
             size={{ xs: 12 }}
-            pt={5}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
             sx={{
+              pt: 5,
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
               backgroundColor: alpha(theme.palette.background.default, 0.25),
             }}
           >
             <Typography
               variant="h4"
-              textAlign="left"
-              p={1}
               sx={{
+                textAlign: "left",
+                p: 1,
                 backgroundColor: alpha("#fff", 0.09),
                 borderRadius: 2,
                 borderWidth: 1,
@@ -137,19 +135,19 @@ export default function Videos() {
           {createVideoContainers(postmanVideos)}
           <Grid
             size={{ xs: 12 }}
-            pt={5}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
             sx={{
+              pt: 5,
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
               backgroundColor: alpha(theme.palette.background.default, 0.25),
             }}
           >
             <Typography
               variant="h4"
-              textAlign="left"
-              p={1}
               sx={{
+                textAlign: "left",
+                p: 1,
                 backgroundColor: alpha("#fff", 0.09),
                 borderRadius: 2,
                 borderWidth: 1,
@@ -164,19 +162,19 @@ export default function Videos() {
 
           <Grid
             size={{ xs: 12 }}
-            pt={5}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
             sx={{
+              pt: 5,
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
               backgroundColor: alpha(theme.palette.background.default, 0.25),
             }}
           >
             <Typography
               variant="h4"
-              textAlign="left"
-              p={1}
               sx={{
+                textAlign: "left",
+                p: 1,
                 backgroundColor: alpha("#fff", 0.09),
                 borderRadius: 2,
                 borderWidth: 1,
@@ -191,19 +189,19 @@ export default function Videos() {
 
           <Grid
             size={{ xs: 12 }}
-            pt={5}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
             sx={{
+              pt: 5,
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
               backgroundColor: alpha(theme.palette.background.default, 0.25),
             }}
           >
             <Typography
               variant="h4"
-              textAlign="left"
-              p={1}
               sx={{
+                textAlign: "left",
+                p: 1,
                 backgroundColor: alpha("#fff", 0.09),
                 borderRadius: 2,
                 borderWidth: 1,

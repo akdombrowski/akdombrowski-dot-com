@@ -3,21 +3,17 @@ import Divider from "@mui/material/Divider";
 import Grid from "@mui/material/Grid";
 
 import VideoContainer from "@/components/videos/VideoContainer";
-import {
-  KAPTCHA_ME_VIDEOS,
-  VIDEOS_TITLE_URL,
-} from "@/components/videos/VideoURLs";
+import { KAPTCHA_ME_VIDEOS, VIDEOS_TITLE_URL } from "@/components/videos/VideoURLs";
 import _ from "lodash";
 import { Typography } from "@mui/material";
-import Button from "@mui/material/Button";
+import { MyBtn } from "@/components/MyBtn";
 import Stack from "@mui/material/Stack";
 
 import Link from "next/link";
+import Image from "next/image";
 
 const highlightVideo = _.find(VIDEOS_TITLE_URL, (vid) => {
-  return vid.title.startsWith(
-    "OAuth 2.0: Implicit, Authorization Code, and PKCE"
-  );
+  return vid.title.startsWith("OAuth 2.0: Implicit, Authorization Code, and PKCE");
 })!;
 
 const kaptchameShort = _.find(KAPTCHA_ME_VIDEOS, (vid) => {
@@ -31,90 +27,52 @@ export default function TOC() {
       id="toc-grid"
       container
       size={12}
-      justifyContent="center"
-      alignItems="stretch"
+      sx={{ justifyContent: "center", alignItems: "stretch" }}
       // rowSpacing={{ xs: 1, sm: 2, md: 3 }}
     >
       <Grid
         id="toc-videosRow"
         container
         size={12}
-        justifyContent="space-between"
-        alignItems="stretch"
+        sx={{ justifyContent: "space-between", alignItems: "stretch" }}
       >
         <Grid
           id="toc-videosBtnGridWrapper"
-          size={2}
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
+          size={1}
+          sx={{ display: "flex", justifyContent: "left", alignItems: "stretch" }}
         >
-          <Stack
-            width="100%"
-            height="100%"
-            justifyContent="center"
-            alignItems="stretch"
-          >
-            <Box pt="auto" minHeight="10%"></Box>
-
-            <Button
-              variant="contained"
-              fullWidth
-              component={Link}
-              href="/videos"
-              sx={{ py: 2 }}
+          <MyBtn href="/videos">
+            <Typography
+              variant="poster"
+              color="text.light"
             >
-              <Typography variant="poster" color="text.light">
-                Videos
-              </Typography>
-            </Button>
-
-            <Box display="flex" justifyContent="end" alignItems="start">
-              <Typography variant="subtitle1" color="text.light" align="center">
-                click to see more...
-              </Typography>
-            </Box>
-          </Stack>
+              Videos
+            </Typography>
+          </MyBtn>
         </Grid>
 
         <Grid
           id="toc-videoClipsWrapper"
           size={9}
           container
-          justifyContent="end"
-          alignItems="stretch"
-          pl={6}
+          sx={{ justifyContent: "end", alignItems: "stretch", pl: 6, gap: 0 }}
         >
-          <Grid
-            id="toc-videoGridWrapper-kaptchame"
-            size="grow"
-            display="flex"
-            justifyContent="center"
-          >
-            <Box
-              component={Link}
-              href="/videos/kaptcha-me"
-              height="100%"
-              maxWidth="100%"
-              sx={{
-                aspectRatio: 720 / 480,
-                backgroundImage: "url(/kaptchaMeGoKart.gif)",
-                backgroundSize: "contain",
-                backgroundRepeat: "no-repeat",
-              }}
-            ></Box>
-          </Grid>
 
           <Grid
-            id="toc-videoGridWrapper-highlight"
-            size="grow"
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            id="toc-videoWrapper-katpchame"
+            size={5}
+            sx={{
+              display: "flex",
+              justifyContent: "end",
+              alignItems: "stretch",
+              minWidth: { xs: 320, sm: 400 },
+            }}
           >
-            <Box width="100%" maxHeight="100%">
-              <VideoContainer video={highlightVideo} size={12} />
-            </Box>
+            <VideoContainer
+              video={kaptchameShort}
+              size={12}
+              justifyContent="end"
+            />
           </Grid>
         </Grid>
       </Grid>
@@ -122,40 +80,7 @@ export default function TOC() {
       <Grid
         id="toc-dividerWrapper"
         size={12}
-        py={1}
-        display="flex"
-        justifyContent="center"
-        alignItems="stretch"
-      >
-        <Divider
-          variant="fullWidth"
-          sx={{ borderColor: "#11004A", borderWidth: "1px", width: "100%" }}
-        />
-      </Grid>
-
-      <Grid
-        id="toc-videoGridWrapper-katpchame"
-        size={{ xs: 12 }}
-        display="flex"
-        justifyContent="end"
-        alignItems="stretch"
-        minWidth={{ xs: 320, sm: 400 }}
-        maxHeight="50vh"
-      >
-        <VideoContainer
-          video={kaptchameShort}
-          size={6}
-          justifyContent="end"
-        />
-      </Grid>
-
-      <Grid
-        id="toc-dividerWrapper"
-        size={12}
-        py={1}
-        display="flex"
-        justifyContent="center"
-        alignItems="stretch"
+        sx={{ py: 2, display: "flex", justifyContent: "center", alignItems: "stretch" }}
       >
         <Divider
           variant="fullWidth"
@@ -167,37 +92,40 @@ export default function TOC() {
         id="toc-blogsRow"
         container
         size={12}
-        justifyContent="between"
-        alignItems="stretch"
+        sx={{ justifyContent: "between", alignItems: "stretch" }}
       >
         <Grid
           id="toc-blogsBtnGridWrapper"
           size={{ xs: 2 }}
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
-          pr={{ xs: 0, sm: 1, md: 2, lg: 8 }}
+          sx={{
+            display: "flex",
+            justifyContent: "left",
+            alignItems: "stretch",
+            pr: { xs: 0, sm: 1, md: 2, lg: 8 },
+          }}
         >
           <Stack
-            width="100%"
-            height="100%"
-            justifyContent="center"
-            alignItems="stretch"
+            sx={{ width: "100%", height: "100%", justifyContent: "center", alignItems: "stretch" }}
           >
-            <Box pt="auto" minHeight="10%"></Box>
-            <Button
-              variant="contained"
-              fullWidth
-              component={Link}
-              href="/blogs"
-              sx={{ py: 2 }}
-            >
-              <Typography variant="poster" color="text.light">
+            <Box
+              sx={{ pt: "auto", minHeight: "10%" }}
+            ></Box>
+            <MyBtn href="/blogs">
+              <Typography
+                variant="poster"
+                color="text.light"
+              >
                 Blogs
               </Typography>
-            </Button>
-            <Box display="flex" justifyContent="end" alignItems="start">
-              <Typography variant="subtitle1" color="text.light" align="center">
+            </MyBtn>
+            <Box
+              sx={{ display: "flex", justifyContent: "end", alignItems: "start" }}
+            >
+              <Typography
+                variant="subtitle1"
+                color="text.light"
+                align="center"
+              >
                 coming soon...
               </Typography>
             </Box>
@@ -207,11 +135,7 @@ export default function TOC() {
         <Grid
           id="toc-blogsComingSoon"
           size={{ xs: 10 }}
-          flexGrow={1}
-          display="flex"
-          justifyContent="end"
-          alignItems="center"
-          pl={6}
+          sx={{ flexGrow: 1, display: "flex", justifyContent: "end", alignItems: "center", pl: 6 }}
         >
           <Box>
             <Typography>blogs coming soon...</Typography>
@@ -222,9 +146,7 @@ export default function TOC() {
       <Grid
         id="toc-blogsDividerWrapper"
         size={{ xs: 12 }}
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
       >
         <Divider
           variant="fullWidth"

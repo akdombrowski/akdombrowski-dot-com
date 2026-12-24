@@ -28,23 +28,23 @@ export default function IDCrisisPage() {
       <Grid
         id="idCrisis-main-gridContainer"
         container
-        justifyContent="space-between"
-        alignItems="center"
+        sx={{ justifyContent: "space-between", alignItems: "center" }}
         rowSpacing={{ xs: 1, sm: 2, md: 3 }}
       >
         <Grid
           id="titleBox"
           container
-          justifyContent={"center"}
-          alignItems="stretch"
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
         >
           <Grid
             id="idCrisis-videosBtnGridWrapper"
             size={{ xs: "auto" }}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
-            maxHeight="50vh"
+            sx={{
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
+              maxHeight: "50vh",
+            }}
           >
             <Typography
               variant="poster"
@@ -56,10 +56,12 @@ export default function IDCrisisPage() {
           <Grid
             id="idCrisis-videosBtnGridWrapper"
             size={{ xs: "auto" }}
-            display="flex"
-            justifyContent="left"
-            alignItems="stretch"
-            maxHeight="50vh"
+            sx={{
+              display: "flex",
+              justifyContent: "left",
+              alignItems: "stretch",
+              maxHeight: "50vh",
+            }}
           >
             <Typography
               variant="poster"
@@ -73,47 +75,21 @@ export default function IDCrisisPage() {
         <Grid
           size={{ xs: "auto" }}
           container
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
         >
-          <Grid size={{ xs: 2 }} />
-
-          <Grid
-            id="idCrisis-videoGridWrapper-gif"
-            size={{ xs: "auto" }}
-            flexGrow={5}
-            display="flex"
-            justifyContent="center"
-          >
-            <Box
-              component={Link}
-              href=""
-              height="100%"
-              maxWidth="100%"
-              sx={{
-                aspectRatio: 720 / 480,
-                backgroundImage: "url(/idCrisisGoKart.gif)",
-                backgroundSize: "contain",
-                backgroundRepeat: "no-repeat",
-              }}
-            ></Box>
-          </Grid>
 
           <Grid
             size={{ xs: "auto" }}
-            flexShrink={2}
+            sx={{ flexShrink: 2 }}
           />
 
           <Grid
             id="idCrisis-videoGridWrapper-demo"
             size={{ xs: 4, sm: 5 }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
             <Box
-              width="100%"
-              maxHeight="100%"
+              sx={{ width: "100%", maxHeight: "100%" }}
             >
               <VideoContainer
                 video={idCrisisDemo}
@@ -124,17 +100,14 @@ export default function IDCrisisPage() {
 
           <Grid
             size={{ xs: "auto" }}
-            flexShrink={2}
+            sx={{ flexShrink: 2 }}
           />
         </Grid>
 
         <Grid
           id="idCrisis-dividerWrapper"
           size={{ xs: 12 }}
-          py={6}
-          display="flex"
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ py: 6, display: "flex", justifyContent: "center", alignItems: "stretch" }}
         >
           <Divider
             variant="fullWidth"

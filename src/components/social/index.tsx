@@ -1,3 +1,5 @@
+"use client";
+
 import GitHub from "./GitHub";
 import LinkedIn from "./LinkedIn";
 import X from "./X";
@@ -37,10 +39,10 @@ export function StackedSocialLinks({
   return (
     <Stack
       direction={direction ?? "row"}
-      justifyContent={justify ?? "center"}
       spacing={0}
       useFlexGap
       sx={{
+        justifyContent: justify ?? "center",
         color: color ?? "text.secondary",
         width: stackSize?.width ?? defaultStackSize.width,
         height: stackSize?.height ?? defaultStackSize.height,
@@ -89,9 +91,7 @@ export function GitHubLinkedin({
     <>
       <Box
         id="githubLinkedinBox"
-        pr={spacing}
-        width={boxSize?.width}
-        height={boxSize?.height}
+        sx={{ pr: spacing, width: boxSize?.width, height: boxSize?.height }}
       >
         <GitHub
           btnSx={{
@@ -102,7 +102,9 @@ export function GitHubLinkedin({
           }}
         />
       </Box>
-      <Box pl={spacing} width={boxSize?.width} height={boxSize?.height}>
+      <Box
+        sx={{ pl: spacing, width: boxSize?.width, height: boxSize?.height }}
+      >
         <LinkedIn
           btnSx={{
             ...btnSx,

@@ -8,16 +8,12 @@ export default function LoadingVideo() {
   return (
     <Grid
       container
-      display="flex"
-      justifyContent="center"
-      alignItems="stretch"
+      sx={{ display: "flex", justifyContent: "center", alignItems: "stretch" }}
     >
       <Grid
         size={{xs: 12}}
         container
-        display="flex"
-        justifyContent="center"
-        alignItems="stretch"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "stretch" }}
       >
         <Typography>Wait for it...</Typography>
       </Grid>

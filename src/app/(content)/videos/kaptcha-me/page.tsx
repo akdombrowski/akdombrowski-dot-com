@@ -8,8 +8,6 @@ import { KAPTCHA_ME_VIDEOS } from "@/components/videos/VideoURLs";
 import _ from "lodash";
 import Typography from "@mui/material/Typography";
 
-import Link from "next/link";
-
 const kaptchaMeDemo = _.find(KAPTCHA_ME_VIDEOS, (vid) => {
   return vid.title.startsWith("kaptcha-me demo");
 })!;
@@ -20,17 +18,13 @@ export default function KaptchaMePage() {
       <Grid
         id="kaptchaMe-main-gridContainer"
         container
-        justifyContent="space-between"
-        alignItems="center"
+        sx={{ justifyContent: "space-between", alignItems: "center" }}
         rowSpacing={{ xs: 1, sm: 2, md: 3 }}
       >
         <Grid
           id="kaptchaMe-videosBtnGridWrapper"
           size={{ xs: "auto" }}
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
-          maxHeight="50vh"
+          sx={{ display: "flex", justifyContent: "left", alignItems: "stretch", maxHeight: "50vh" }}
         >
           <Typography variant="poster" color="text.light">
             kaptcha-me
@@ -40,56 +34,46 @@ export default function KaptchaMePage() {
         <Grid
           size={{ xs: "auto" }}
           container
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ justifyContent: "center", alignItems: "stretch" }}
         >
           <Grid size={{ xs: 2 }} />
 
           <Grid
             id="kaptchaMe-videoGridWrapper-gif"
             size={{ xs: "auto" }}
-            flexGrow={5}
-            display="flex"
-            justifyContent="center"
+            sx={{ flexGrow: 5, display: "flex", justifyContent: "center" }}
           >
             <Box
-              component={Link}
-              href=""
-              height="100%"
-              maxWidth="100%"
               sx={{
+                height: "100%",
+                maxWidth: "100%",
                 aspectRatio: 720 / 480,
                 backgroundImage: "url(/kaptchaMeGoKart.gif)",
                 backgroundSize: "contain",
                 backgroundRepeat: "no-repeat",
               }}
-            ></Box>
+            />
           </Grid>
 
-          <Grid size={{ xs: "auto" }} flexShrink={2} />
+          <Grid size={{ xs: "auto" }} sx={{ flexShrink: 2 }} />
 
           <Grid
             id="kaptchaMe-videoGridWrapper-demo"
             size={{ xs: 4, sm: 5 }}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
           >
-            <Box width="100%" maxHeight="100%">
+            <Box sx={{ width: "100%", maxHeight: "100%" }}>
               <VideoContainer video={kaptchaMeDemo} size={12} />
             </Box>
           </Grid>
 
-          <Grid size={{ xs: "auto" }} flexShrink={2} />
+          <Grid size={{ xs: "auto" }} sx={{ flexShrink: 2 }} />
         </Grid>
 
         <Grid
           id="kaptchaMe-dividerWrapper"
           size={{ xs: 12 }}
-          py={6}
-          display="flex"
-          justifyContent="center"
-          alignItems="stretch"
+          sx={{ py: 6, display: "flex", justifyContent: "center", alignItems: "stretch" }}
         >
           <Divider
             variant="fullWidth"

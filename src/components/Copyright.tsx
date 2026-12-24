@@ -5,19 +5,20 @@ import { LinkedInURL } from "@/components/social";
 
 export default function Copyright() {
   return (
-    <Button variant="text" component={Link} href={LinkedInURL}
-    size="small">
+    // <Link variant="text" component={Link} href={LinkedInURL}
+    // size="small">
+    <Link href={LinkedInURL}>
       <Typography
         variant="body1"
         color="text.secondary"
         align="left"
-        fontStyle="normal"
-        fontSize=".75rem"
+        sx={{ fontStyle: "normal", fontSize: ".75rem" }}
       >
         {"Copyright © "}
         Anthony Dombrowski
         {" " + new Date().getFullYear()}.
       </Typography>
-    </Button>
+    </Link>
+    // </Button>
   );
 }

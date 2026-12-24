@@ -9,22 +9,27 @@ export default function Footer() {
       id="footer"
       maxWidth={false}
     >
-      <Grid container id="footer-GridContainer" display="flex" justifyContent="space-around" alignItems="stretch" height="3rem">
+      <Grid
+        container
+        id="footer-GridContainer"
+        sx={{
+          display: "flex",
+          justifyContent: "space-around",
+          alignItems: "stretch",
+          height: "3rem",
+        }}
+      >
         <Grid
           size={{xs: 8}}
           id="footer-GridCopyright"
-          display="flex"
-          justifyContent="left"
-          alignItems="stretch"
+          sx={{ display: "flex", justifyContent: "left", alignItems: "stretch" }}
         >
           <Copyright />
         </Grid>
         <Grid
           size={{xs: 4}}
-          display="flex"
-          justifyContent="right"
           id="footer-GridSocial"
-          alignItems="stretch"
+          sx={{ display: "flex", justifyContent: "right", alignItems: "stretch" }}
         >
           <StackedSocialLinks justify="right" color="#fff"/>
         </Grid>

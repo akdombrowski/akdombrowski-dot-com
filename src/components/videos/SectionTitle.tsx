@@ -18,18 +18,18 @@ export default function SectionTitle({ title }: { title: string }) {
   return (
     <Box
       id="sectionTitle"
-      display="flex"
-      justifyContent="left"
-      alignItems="stretch"
       sx={{
+        display: "flex",
+        justifyContent: "left",
+        alignItems: "stretch",
         backgroundColor: alpha(theme.palette.background.default, 0.25),
       }}
     >
       <Typography
         variant="h4"
-        textAlign="left"
-        p={1}
         sx={{
+          textAlign: "left",
+          p: 1,
           backgroundColor: alpha("#fff", 0.12),
           borderRadius: 2,
           borderWidth: 1,
